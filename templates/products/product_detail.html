@@ -1,0 +1,115 @@
+{% extends 'base.html' %} 
+{% load static %} 
+{% block title %} 
+{{ product.product_name }} | Product Details 
+{% endblock title %} 
+{% block content %}
+
+<div class="container my-5 product-container">
+  <div class="row">
+    <!-- PRODUCT IMAGE -->
+    <div class="col-md-1">
+  <img
+    src="{{ product.main_image.url }}"
+    class="img-thumbnail mb-2"
+    style="cursor:pointer;"
+    onclick="changeImage('{{ product.main_image.url }}')"
+  >
+
+  {% if product.image2 %}
+  <img
+    src="{{ product.image2.url }}"
+    class="img-thumbnail mb-2"
+    style="cursor:pointer;"
+    onclick="changeImage('{{ product.image2.url }}')"
+    >
+    {% endif %}
+    </div>
+    <!-- MAIN IMAGE -->
+    <div class="col-md-5">
+      <img
+        id="mainProductImage"
+        src="{{ product.main_image.url }}"
+        class="img-fluid"
+      >
+    </div>
+    <!-- PRODUCT DETAILS -->
+    <div class="col-md-6">
+      <h3 class="product-detail-title">{{ product.product_name }}</h3>
+
+      <div class="product-detail-price my-3">
+        <span class="offer-price-product"> ₹ {{ product.offer_price }} </span>
+
+        <span class="original-price-product ms-2">
+          ₹ {{ product.original_price }}
+        </span>
+      </div>
+      <p class="product-description">{{ product.description }}</p>
+
+      <hr />
+    
+    <!-- SIZE SELECTOR (PREMIUM) -->
+    <div class="mb-4">
+       <label class="fw-semibold mb-2 d-block">Select Size</label>
+
+          <div class="size-selector-premium">
+            <input type="radio" name="size" id="sizeS" value="S" required>
+            <label for="sizeS">S</label>
+
+            <input type="radio" name="size" id="sizeM" value="M">
+            <label for="sizeM">M</label>
+
+            <input type="radio" name="size" id="sizeL" value="L">
+            <label for="sizeL">L</label>
+
+            <input type="radio" name="size" id="sizeXL" value="XL">
+            <label for="sizeXL">XL</label>
+
+            <input type="radio" name="size" id="sizeXXL" value="XXL">
+            <label for="sizeXXL">XXL</label>
+          </div>
+        </div>
+  
+      <!-- QUANTITY -->
+      <div class="mb-4">
+        <label class="fw-semibold mb-2 d-block">Choose Quantity :</label>
+
+        <div class="quantity-box">
+          <button type="button" class="qty-btn" onclick="decreaseQty()">
+            −
+          </button>
+
+          <input type="text" id="quantity" value="1" readonly />
+
+          <button type="button" class="qty-btn" onclick="increaseQty()">
+            +
+          </button>
+        </div>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <div class="action-buttons mt-4">
+        <button class="btn btn-add-cart">
+          <i class="bi bi-bag"></i> Add to Cart
+        </button>
+
+        <button class="btn btn-buy-now">Buy Now</button>
+      </div>
+      <!-- EXTRA INFO -->
+      <div class="mt-4 product-meta">
+        <p><strong>Category:</strong> {{ product.category.category_name }}</p>
+        <p>
+          <strong>Availability:</strong>
+          {% if product.stock > 0 %}
+          <span class="text-success">In Stock</span>
+          {% else %}
+          <span class="text-danger">Out of Stock</span>
+          {% endif %}
+        </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

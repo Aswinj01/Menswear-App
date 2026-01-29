@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Category Header -->
+<div class="category-header text-center">
+  <h1 class="category-title">{{ category.category_name }} Collections</h1>
+  <p class="category-subtitle">Premium styles curated for you</p>
+</div>
+  <div class="row">
+    {% for product in products %}
+      <div class="col-6 col-md-4 col-lg-3 mb-4">
+      <a href="{{ product.get_url }}" class="text-decoration-none text-dark">
+  <div class="card product-card">
+
+    <div class="product-img-wrapper">
+      <img src="{{ product.main_image.url }}" alt="{{ product.product_name }}">
+    </div>
+
+    <div class="card-body text-center">
+      <h6 class="product-title">{{ product.product_name }}</h6>
+      <div class="product-price">
+        <span class="offer-price">₹ {{ product.offer_price }}</span>
+        <span class="original-price">₹ {{ product.original_price }}</span>
+      </div>
+      {% if product.stock > 0 %}
+        <span class="badge bg-success">In Stock</span>
+      {% else %}
+        <span class="badge bg-danger">Out of Stock</span>
+      {% endif %}
+    </div>
+
+  </div>
+  </a>
+</div>
+    {% empty %}
+      <p class="text-center">No products available.</p>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}
