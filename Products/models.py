@@ -18,7 +18,6 @@ class Product(models.Model):
   offer_price     = models.IntegerField()
   main_image      = models.ImageField(upload_to=getFileName)        # main image
   image2          = models.ImageField(upload_to='products/', blank=True, null=True)
-  stock           = models.IntegerField()
   is_available    = models.BooleanField(default=True)
   category        = models.ForeignKey(Category, on_delete=models.CASCADE)
   created_date    = models.DateTimeField(auto_now=True)
@@ -30,3 +29,23 @@ class Product(models.Model):
   def get_url(self):
         return reverse('product_detail', args=[self.category.slug, self.slug])
 
+
+# New Size model
+class Size(models.Model):
+    name = models.CharField(max_length=10)  # S, M, L, XL, XXL
+
+    def __str__(self):
+        return self.name
+
+
+# Product Variation Model
+# models.py
+
+class ProductVariation(models.Model):
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='variations')
+    sizes = models.ManyToManyField(Size)  # ✅ change this line
+    stock = models.IntegerField()
+    is_active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return f"{self.product.product_name} - {[size.name for size in self.sizes.all()]}"

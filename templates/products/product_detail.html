@@ -1,113 +1,111 @@
-{% extends 'base.html' %} 
-{% load static %} 
-{% block title %} 
-{{ product.product_name }} | Product Details 
-{% endblock title %} 
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+{{ product.product_name }} | Product Details
+{% endblock title %}
+
 {% block content %}
 
 <div class="container my-5 product-container">
   <div class="row">
-    <!-- PRODUCT IMAGE -->
-    <div class="col-md-1">
-  <img
-    src="{{ product.main_image.url }}"
-    class="img-thumbnail mb-2"
-    style="cursor:pointer;"
-    onclick="changeImage('{{ product.main_image.url }}')"
-  >
 
-  {% if product.image2 %}
-  <img
-    src="{{ product.image2.url }}"
-    class="img-thumbnail mb-2"
-    style="cursor:pointer;"
-    onclick="changeImage('{{ product.image2.url }}')"
-    >
-    {% endif %}
+    <!-- PRODUCT THUMBNAILS -->
+    <div class="col-md-1 image-main">
+      <img src="{{ product.main_image.url }}"
+           class="img-thumbnail mb-2"
+           style="cursor:pointer;"
+           onclick="changeImage('{{ product.main_image.url }}')">
+
+      {% if product.image2 %}
+      <img src="{{ product.image2.url }}"
+           class="img-thumbnail mb-2"
+           style="cursor:pointer;"
+           onclick="changeImage('{{ product.image2.url }}')">
+      {% endif %}
     </div>
+
     <!-- MAIN IMAGE -->
-    <div class="col-md-5">
-      <img
-        id="mainProductImage"
-        src="{{ product.main_image.url }}"
-        class="img-fluid"
-      >
+    <div class="col-md-5 main-image">
+      <img id="mainProductImage"
+           src="{{ product.main_image.url }}"
+           class="img-fluid">
     </div>
+
     <!-- PRODUCT DETAILS -->
     <div class="col-md-6">
+
       <h3 class="product-detail-title">{{ product.product_name }}</h3>
 
+      <!-- PRICE -->
       <div class="product-detail-price my-3">
-        <span class="offer-price-product"> ₹ {{ product.offer_price }} </span>
-
-        <span class="original-price-product ms-2">
-          ₹ {{ product.original_price }}
-        </span>
+        <span class="offer-price-product">₹ {{ product.offer_price }}</span>
+        <span class="original-price-product ms-2">₹ {{ product.original_price }}</span>
       </div>
+
       <p class="product-description">{{ product.description }}</p>
 
-      <hr />
-    
-    <!-- SIZE SELECTOR (PREMIUM) -->
-    <div class="mb-4">
-       <label class="fw-semibold mb-2 d-block">Select Size</label>
+      <hr>
+
+        <!-- SIZE SELECTOR -->
+        <div class="mb-4">
+          <label class="fw-semibold mb-2 d-block">Select Size</label>
 
           <div class="size-selector-premium">
-            <input type="radio" name="size" id="sizeS" value="S" required>
-            <label for="sizeS">S</label>
+            {% for size in sizes %}
+              <input type="radio"
+                     name="size"
+                     value="{{ size.name }}"
+                     id="size{{ size.id }}"
+                     required>
 
-            <input type="radio" name="size" id="sizeM" value="M">
-            <label for="sizeM">M</label>
-
-            <input type="radio" name="size" id="sizeL" value="L">
-            <label for="sizeL">L</label>
-
-            <input type="radio" name="size" id="sizeXL" value="XL">
-            <label for="sizeXL">XL</label>
-
-            <input type="radio" name="size" id="sizeXXL" value="XXL">
-            <label for="sizeXXL">XXL</label>
+              <label for="size{{ size.id }}">
+                {{ size.name }}
+              </label>
+            {% empty %}
+              <p class="text-danger">No sizes available</p>
+            {% endfor %}
           </div>
         </div>
-  
-      <!-- QUANTITY -->
-      <div class="mb-4">
-        <label class="fw-semibold mb-2 d-block">Choose Quantity :</label>
 
-        <div class="quantity-box">
-          <button type="button" class="qty-btn" onclick="decreaseQty()">
-            −
-          </button>
+        <!-- QUANTITY -->
+        <div class="mb-4">
+          <label class="fw-semibold mb-2 d-block">Choose Quantity :</label>
 
-          <input type="text" id="quantity" value="1" readonly />
+          <div class="quantity-box">
+            <button type="button" class="qty-btn" onclick="decreaseQty()">−</button>
 
-          <button type="button" class="qty-btn" onclick="increaseQty()">
-            +
-          </button>
+            <input type="text" name="quantity" id="quantity" value="1" readonly>
+
+            <button type="button" class="qty-btn" onclick="increaseQty()">+</button>
+          </div>
         </div>
-      </div>
 
-      <!-- ACTION BUTTONS -->
-      <div class="action-buttons mt-4">
-        <button class="btn btn-add-cart">
-          <i class="bi bi-bag"></i> Add to Cart
-        </button>
+        <!-- ACTION BUTTONS -->
+        <div class="action-buttons mt-4">
+          <a href="{% url 'add_cart' product.id %}" class="btn w-100">
+            <button type="submit" class="btn btn-add-cart">
+              <i class="bi bi-bag"></i> Add to Cart
+            </button>
+          </a>
 
-        <button class="btn btn-buy-now">Buy Now</button>
-      </div>
-      <!-- EXTRA INFO -->
-      <div class="mt-4 product-meta">
-        <p><strong>Category:</strong> {{ product.category.category_name }}</p>
-        <p>
-          <strong>Availability:</strong>
-          {% if product.stock > 0 %}
-          <span class="text-success">In Stock</span>
-          {% else %}
-          <span class="text-danger">Out of Stock</span>
-          {% endif %}
-        </p>
+          <button type="button" class="btn btn-buy-now">Buy Now</button>
         </div>
-      </div>
+
+        <!-- EXTRA INFO -->
+        <div class="mt-4 product-meta">
+          <p><strong>Category:</strong> {{ product.category.category_name }}</p>
+
+          <p>
+            <strong>Availability:</strong>
+            {% if product.stock > 0 %}
+              <span class="text-success">In Stock</span>
+            {% else %}
+              <span class="text-danger">Out of Stock</span>
+            {% endif %}
+          </p>
+        </div>
+
     </div>
   </div>
 </div>

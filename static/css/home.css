@@ -472,7 +472,7 @@
 /* PRODUCT DETAIL IMAGE */
 
 /* Container for thumbnails */
-.col-md-1 img {
+.image-main img {
   width: 60px;                 /* thumbnail width */
   height: 60px;                /* thumbnail height */
   object-fit: cover;           /* cover image without distortion */
@@ -484,7 +484,7 @@
 }
 
 /* Hover effect for thumbnails */
-.col-md-1 img:hover {
+.image-main img:hover {
   border: 2px solid #000;     /* black border on hover */
   transform: scale(1.05);     /* slightly enlarge */
 }
@@ -508,7 +508,7 @@
 }
 
 /* Make thumbnails vertical and scrollable if too many */
-.col-md-1 {
+.image-main {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -517,16 +517,16 @@
 }
 
 /* Scrollbar styling (optional) */
-.col-md-1::-webkit-scrollbar {
+.image-main::-webkit-scrollbar {
   width: 6px;
 }
 
-.col-md-1::-webkit-scrollbar-thumb {
+.image-main::-webkit-scrollbar-thumb {
   background: rgba(0,0,0,0.2);
   border-radius: 3px;
 }
 
-.col-md-1::-webkit-scrollbar-track {
+.image-main::-webkit-scrollbar-track {
   background: transparent;
 }
 
@@ -539,14 +539,14 @@
 }
 
 @media (max-width: 768px) {
-  .col-md-1 {
+  .image-main {
     flex-direction: row;
     max-height: none;
     overflow-x: auto;
     margin-bottom: 15px;
   }
 
-  .col-md-1 img {
+  .image-main img {
     margin-right: 10px;
     margin-bottom: 0;
   }
